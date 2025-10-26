@@ -21,7 +21,6 @@ public class Task2 {
     public static List<User> readUsersFromFile(String fileName) {
         List<User> users = new ArrayList<>();
 
-        // Використовуємо ClassLoader для доступу до resources
         try (InputStream is = Task2.class.getClassLoader().getResourceAsStream(fileName)) {
 
             if (is == null) {
@@ -30,7 +29,6 @@ public class Task2 {
             }
 
             try (BufferedReader br = new BufferedReader(new InputStreamReader(is))) {
-                // Пропускаємо заголовок
                 String header = br.readLine();
 
                 String line;
@@ -41,7 +39,7 @@ public class Task2 {
                             int age = Integer.parseInt(parts[1]);
                             users.add(new User(parts[0], age));
                         } catch (NumberFormatException e) {
-                            // Пропускаємо рядки, де другий елемент не число
+                            System.out.println("Некоректний формат віку для користувача: " + parts[0]);
                         }
                     }
                 }

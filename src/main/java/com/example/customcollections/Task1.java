@@ -7,15 +7,13 @@ import java.util.regex.Pattern;
 
 public class Task1 {
     public static void main(String[] args) {
-        printValidPhoneNumbers("file.txt"); // файл має бути у resources
+        printValidPhoneNumbers("file.txt");
     }
 
     public static void printValidPhoneNumbers(String fileName) {
-        // Регулярний вираз для двох форматів телефонів
         String regex = "^(\\(\\d{3}\\) \\d{3}-\\d{4}|\\d{3}-\\d{3}-\\d{4})$";
         Pattern pattern = Pattern.compile(regex);
 
-        // Читаємо файл з resources
         try (InputStream is = Task1.class.getClassLoader().getResourceAsStream(fileName);
              BufferedReader br = new BufferedReader(new InputStreamReader(is))) {
 
